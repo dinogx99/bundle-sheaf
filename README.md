@@ -1,17 +1,32 @@
-# Bundle Sheaf
+# <img src="assets/readme/icon.svg" width="36" alt="Bundle Sheaf icon"> Bundle Sheaf
 
-Split a folder into batches while keeping each Word document and its PDF together.
+Split a folder into batches by document name. A Word draft and its PDF travel together, even at the batch boundary.
 
-## Quick start
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero.svg">
+  <img src="assets/readme/hero.gif" width="100%" alt="A Word draft and its PDF occupy one slot in the same batch.">
+</picture>
 
-Use Python 3.11+ in a fresh virtual environment. Run these commands from the project directory.
+## What fits in a batch?
+
+With a size of **2**, the first folder can contain three files. The limit counts unique stems.
+
+| Output | Files | Slots used |
+| --- | --- | --- |
+| `batch-001` | `a.docx`, `a.pdf`, `b.doc` | 2 |
+| `batch-002` | `c.pdf` | 1 |
+
+## Preview, then copy
+
+Use Python 3.11+ from the project directory. Run the first command to review the plan. Run the second to create it.
 
 ~~~sh
 python main.py ./drafts --size 2
+python main.py ./drafts --size 2 --output ./packed
 ~~~
 
-With **a.docx**, **a.pdf**, **b.doc** and **c.pdf**, the preview lists the first three files in batch-001 and c.pdf in batch-002. The limit counts unique stems, so a pair uses one slot.
+**Before copying** · Choose an unused destination with an existing parent folder. Matching is case-sensitive on stems. Files ending in DOC, DOCX, DOCM and PDF are eligible. Subfolders are ignored.
 
-Add **--output ./packed** to copy into a new directory. Its parent must exist and the output directory must be unused. File metadata may be preserved. Check copies before sharing.
+The originals stay in place. Copies can retain file metadata. Check them before sharing, and use a new destination if an interrupted run leaves a partial batch.
 
-Grouping is case-sensitive on stems, accepts DOC, DOCX, DOCM and PDF extensions and ignores nested folders. A failed copy can leave an incomplete output directory.
+[Static banner](assets/readme/hero.svg)
